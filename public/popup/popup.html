@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Casos</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>Gestor de Casos</h1>
+      <button id="btn-settings" class="btn-icon" title="Configuración">&#9881;</button>
+    </header>
+
+    <!-- Badges de resumen -->
+    <div class="summary-badges" id="summary-badges">
+      <span class="badge badge-open">Abierto: <strong id="count-open">0</strong></span>
+      <span class="badge badge-progress">En Prog: <strong id="count-progress">0</strong></span>
+      <span class="badge badge-high">Alta: <strong id="count-high">0</strong></span>
+    </div>
+
+    <!-- Banner de detección -->
+    <div class="detected-banner" id="detected-banner" style="display: none;">
+      <span id="detected-text"></span>
+      <button id="btn-create-detected" class="btn-small btn-primary">Crear caso</button>
+    </div>
+
+    <!-- Formulario rápido colapsable -->
+    <div class="section">
+      <button class="section-toggle" id="toggle-form">+ Crear Caso Rápido</button>
+      <div class="form-container" id="form-container" style="display: none;">
+        <div class="form-group">
+          <label for="input-cliente">ID Cliente</label>
+          <input type="text" id="input-cliente" placeholder="Ej: CLI-001">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="select-estado">Estado</label>
+            <select id="select-estado">
+              <option value="Abierto">Abierto</option>
+              <option value="En Progreso">En Progreso</option>
+              <option value="Resuelto">Resuelto</option>
+              <option value="Cerrado">Cerrado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="select-prioridad">Prioridad</label>
+            <select id="select-prioridad">
+              <option value="Media">Media</option>
+              <option value="Alta">Alta</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="input-descripcion">Descripción</label>
+          <textarea id="input-descripcion" rows="2" placeholder="Descripción breve del caso"></textarea>
+        </div>
+        <button id="btn-crear" class="btn btn-primary">Guardar Caso</button>
+      </div>
+    </div>
+
+    <!-- Configuración inline (URL del Apps Script) -->
+    <div class="section" id="settings-section" style="display: none;">
+      <div class="form-group">
+        <label for="input-url">URL Google Apps Script</label>
+        <input type="url" id="input-url" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+      <button id="btn-save-url" class="btn btn-secondary">Guardar URL</button>
+    </div>
+
+    <!-- Lista de casos recientes -->
+    <div class="section">
+      <h2>Casos Recientes</h2>
+      <div id="cases-list" class="cases-list">
+        <p class="empty-state">Cargando...</p>
+      </div>
+    </div>
+
+    <!-- Mensajes toast -->
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <!-- Botón abrir página completa -->
+    <footer class="popup-footer">
+      <button id="btn-full-page" class="btn btn-link">Abrir Gestión Completa &rarr;</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
